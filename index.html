@@ -4,74 +4,254 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bütçem</title>
-<meta name="theme-color" content="#10131a">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bütçem">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e9ebf0);--mute:light-dark(#5b6170,#9aa1b0);--line:light-dark(#e4e6eb,#262b35);--card:light-dark(#f5f6f8,#171b22);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#5aa5ec)}
+:root{color-scheme:light;--bg:#fff;--surf:#fff;--icbg:#fff;--soft:#f3f6f4;--ink:#1d2b25;--mute:#6b7a73;--line:#e6ebe8;--green:#16a374;--mint:#e4f7ee;--mintink:#0d5c41;--mintsub:#3d6b59;--coral:#ff6b57;--peach:#fff0ec;--peachink:#b03322;--sun:#f5a524;--sunbg:#fff6e3;--sunink:#8a5a00;--blue:#2f8cff;--invbg:#eaf3ff;--shadow:rgba(30,50,40,.13)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1513;--surf:#18211e;--icbg:#222d29;--soft:#1c2623;--ink:#e6eeea;--mute:#95a49d;--line:#2a3632;--mint:#123328;--mintink:#8fe6c0;--mintsub:#a9d3c2;--peach:#3b1f1b;--peachink:#ffb3a7;--sunbg:#3a2e12;--sunink:#ffd27a;--invbg:#182a40;--shadow:rgba(0,0,0,.4)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Literata,Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-button,input{font:inherit;color:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.wrap{max-width:560px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(120px + env(safe-area-inset-bottom))}
+:focus-visible{outline:3px solid #9fe3c6;outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(150px + env(safe-area-inset-bottom))}
 .center{min-height:80vh;display:flex;flex-direction:column;justify-content:center;gap:14px}
-.center h1{font-size:40px;line-height:1.05;margin:0}
+.center h1{font-size:40px;font-weight:800;line-height:1.05;margin:0}
 .center p{color:var(--mute);margin:0}
-.big{height:54px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:17px}
-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 8px}
-header h1{font-size:22px;font-weight:600;margin:0;line-height:1.1}
-.mnav{display:flex;align-items:center;gap:4px}
-.mnav button{width:44px;height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;font-size:20px}
-#mname{min-width:7.5em;text-align:center;font-weight:600}
-.bar{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin:0 0 12px}
-.bar button{border:0;background:none;color:var(--mute);text-decoration:underline;min-height:44px;font-size:13px}
-.hero{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px}
-.hero small{font-size:14px;opacity:.75}
-#kalan{font-size:clamp(36px,11vw,52px);font-weight:600;line-height:1.05;margin:2px 0 16px;overflow-wrap:anywhere}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.two div{background:color-mix(in srgb,var(--bg) 10%,transparent);border-radius:14px;padding:12px}
-.two b{display:block;font-size:22px;font-weight:600;overflow-wrap:anywhere}
-.inc b{color:light-dark(#8cc4ff,#0b4f8a)}.exp b{color:light-dark(#ff8a91,#c1121f)}
-.meter{height:10px;border-radius:5px;background:color-mix(in srgb,var(--bg) 18%,transparent);margin-top:14px;overflow:hidden}
-#mbar{height:100%;width:0;background:light-dark(#ff8a91,#c1121f);transition:width .4s}
-#mtxt{font-size:13px;opacity:.8;margin-top:6px}
-h2{font-size:18px;font-weight:600;margin:28px 0 10px}
-.cat{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px;margin:8px 0}
-.cat i{display:block;height:12px;border-radius:6px;background:var(--red)}
-.cat span:last-child{font-variant-numeric:tabular-nums}
+.big{height:54px;border-radius:16px;border:0;background:var(--green);color:#fff;font-weight:800;font-size:17px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px}
+header h1{font-size:24px;font-weight:800;margin:0;line-height:1.1}
+.tools{display:flex;gap:6px}
+.ib{height:44px;padding:0 12px;border:0;border-radius:14px;background:var(--soft);font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}
+.ib svg{width:20px;height:20px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:14px;padding:4px;margin-bottom:12px}
+.tabs button{height:42px;border:0;border-radius:11px;background:none;font-weight:800;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--surf);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin:-4px 0 8px}
+.link{border:0;background:none;color:var(--mute);text-decoration:underline;min-height:40px;font-size:13px}
+.wallets{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.wallets button{flex:none;border:0;border-radius:18px;background:var(--soft);padding:8px 14px 8px 8px;text-align:start;min-height:52px;display:flex;align-items:center;gap:8px}
+.wallets button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.wallets small{display:block;font-size:12px;opacity:.75}
+.wallets b{font-size:15px;white-space:nowrap}
+.mnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mnav button{width:44px;height:44px;border:0;background:var(--soft);border-radius:14px;font-size:22px;font-weight:800}
+#mname{font-weight:800;font-size:18px;text-transform:capitalize}
+.hero{background:var(--mint);border-radius:24px;padding:20px}
+.hero small{font-size:14px;color:var(--mintsub);font-weight:600}
+#kalan{font-size:clamp(38px,11vw,54px);font-weight:800;line-height:1.05;margin:2px 0 14px;overflow-wrap:anywhere;color:var(--mintink)}
+#kalan.neg{color:#c2412f}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two div{background:var(--surf);border-radius:16px;padding:12px}
+.two b{display:block;font-size:21px;font-weight:800;overflow-wrap:anywhere}
+.inc b{color:var(--green)}.exp b{color:var(--coral)}
+.meter{height:12px;border-radius:6px;background:var(--surf);margin-top:14px;overflow:hidden}
+#mbar{height:100%;width:0;border-radius:6px;background:var(--green);transition:width .4s,background .4s}
+#mbar.warn{background:var(--sun)}#mbar.over{background:var(--coral)}
+#mtxt{font-size:14px;color:var(--mintsub);margin-top:6px;font-weight:600}
+#daily{margin-top:12px;background:var(--surf);border-radius:16px;padding:12px 14px;font-weight:600;font-size:15px}
+#daily b{font-size:20px;color:var(--green)}
+#alerts div{margin-top:10px;padding:12px 14px;border-radius:16px;font-weight:600;font-size:15px}
+#alerts .warn{background:var(--sunbg);color:var(--sunink)}#alerts .over{background:var(--peach);color:var(--peachink)}
+h2{font-size:19px;font-weight:800;margin:26px 0 10px}
+.dn{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:380px){.dn{grid-template-columns:120px minmax(0,1fr)}}
+.dn svg{width:100%;height:auto;display:block}
+.cat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;font-size:15px;margin:8px 0}
+.cat .nm{display:flex;align-items:center;gap:6px;font-weight:600}
+.cat .nm i{width:10px;height:10px;border-radius:5px;flex:none}
+.cat .tr{grid-column:1/-1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.cat .tr i{display:block;height:100%;border-radius:4px}
+.cat .v{font-variant-numeric:tabular-nums;font-weight:600;text-align:end;white-space:nowrap}
+.cat em{font-style:normal;font-size:12px;color:var(--mute);font-weight:400}
+.cols{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid var(--line)}
+.cols div{flex:1;display:flex;align-items:flex-end;gap:1px;height:100%}
+.cols i{flex:1;border-radius:3px 3px 0 0;min-height:0}
+.cols i.t{outline:2px solid var(--ink);outline-offset:1px}
+.axis{display:flex;gap:2px;font-size:11px;color:var(--mute);margin-top:4px}
+.axis span{flex:1;text-align:center;white-space:nowrap;overflow:visible}
+.leg{display:flex;gap:14px;font-size:13px;color:var(--mute);margin-top:8px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
 .empty{color:var(--mute);font-size:15px}
 ul{list-style:none;margin:0;padding:0}
-li.tx{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.tx .t{font-weight:600}.tx .s{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
-.tx .a{font-weight:600;font-variant-numeric:tabular-nums}
-.tx .a.in{color:var(--blue)}.tx .a.out{color:var(--red)}
-.del{width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:20px;border-radius:10px}
-#fab{position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(20px + env(safe-area-inset-bottom));height:56px;padding:0 22px;border:0;border-radius:28px;background:var(--red);color:#fff;font-weight:600;font-size:17px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-#sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:5}
-#sheet.on{display:flex}
-form{background:var(--bg);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:12px;padding:4px;margin-bottom:14px}
-.seg button{height:44px;border:0;border-radius:9px;background:none;font-weight:600}
-.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 4px rgba(0,0,0,.15)}
-#amt{width:100%;font-size:34px;font-weight:600;border:0;border-bottom:2px solid var(--line);background:none;padding:6px 0;margin-bottom:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.chips button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--bg);font-size:15px}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-bottom:16px}
-.row input{height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:16px}
-.acts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
-.acts button{height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 18px;font-weight:600}
-.acts .go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#err,#lerr{color:var(--red);font-size:14px;min-height:1.2em;margin:0 0 8px}
-#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 14px;display:none;gap:12px;align-items:center;z-index:6;font-size:15px;white-space:nowrap}
-#toast.on{display:flex}#toast button{border:0;background:none;color:inherit;font-weight:600;text-decoration:underline;min-height:44px}
+li.tx{display:grid;grid-template-columns:42px minmax(0,1fr) auto 40px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.dot{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:16px}
+.tx .t{font-weight:800}.tx .s{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.tx .a{font-weight:800;font-variant-numeric:tabular-nums}
+.a.in{color:var(--green)}.a.out{color:var(--coral)}.a.tr{color:var(--blue)}
+.del{width:40px;height:40px;border:0;background:none;color:#a7b3ad;font-size:22px;border-radius:12px}
+.yr{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 8px}
+.yr h2{margin:0}.yr span{font-size:14px;color:var(--mute)}
+.ytot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.ytot div{background:var(--soft);border-radius:14px;padding:10px 12px}
+.ytot small{font-size:12px;color:var(--mute);display:block}
+.ytot b{font-size:clamp(13px,3.6vw,16px);white-space:nowrap}
+.mrow{display:block;width:100%;text-align:start;border:0;background:none;border-bottom:1px solid var(--line);padding:12px 2px}
+.mrow .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.mrow .nm{font-weight:800;text-transform:capitalize}
+.mrow .net{font-weight:800;font-variant-numeric:tabular-nums}
+.mrow .nums{display:flex;gap:14px;font-size:14px;font-weight:600;margin-top:2px;flex-wrap:wrap}
+.bars{display:grid;gap:3px;margin-top:8px}.bars i{display:block;height:7px;border-radius:4px}
+.goal{background:var(--soft);border-radius:20px;padding:16px;margin-bottom:12px}
+.goal .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.goal h3{margin:0;font-size:18px;font-weight:800;overflow-wrap:anywhere}
+.goal .pct{font-weight:800;color:var(--green);font-size:18px}
+.goal .tr{height:14px;border-radius:7px;background:var(--surf);margin:10px 0 6px;overflow:hidden}
+.goal .tr i{display:block;height:100%;border-radius:7px;background:var(--green)}
+.goal .s{font-size:14px;color:var(--mute)}
+.goal .acts2{display:grid;grid-template-columns:1.5fr 1fr 1.3fr 1fr;gap:6px;margin-top:12px}.goal .acts2 .btn{padding:0 6px;font-size:14px}
+.btn{min-height:44px;padding:0 16px;border:0;border-radius:14px;background:var(--surf);font-weight:800}
+.btn.p{background:var(--green);color:#fff}
+.wide{width:100%;margin-top:6px}
+.sec{background:var(--soft);border-radius:20px;padding:14px 16px;margin-bottom:14px}
+.sec h2{margin:0 0 4px;font-size:18px}
+.sec .note{margin:0 0 8px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.it:last-of-type{border-bottom:0}
+.it b{font-weight:700;overflow-wrap:anywhere}.it small{display:block;color:var(--mute);font-size:13px}
+.it button{min-width:44px;height:40px;border:0;background:var(--surf);border-radius:12px;font-weight:800;padding:0 10px}
+.inv{background:var(--invbg);border-radius:18px;padding:14px 16px;margin-bottom:12px;font-size:15px}.inv .acts2{display:flex;gap:8px;margin-top:10px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:7px;vertical-align:-2px;margin-right:6px}
+#mic{position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(84px + env(safe-area-inset-bottom));width:52px;height:52px;border:0;border-radius:26px;background:var(--surf);color:var(--ink);box-shadow:0 6px 18px var(--shadow);z-index:4;display:grid;place-items:center}#mic svg{width:24px;height:24px}
+#bnav{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--surf);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:6px max(8px,calc(50% - 280px)) calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px var(--shadow)}
+#bnav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--mute);min-height:52px;justify-content:center;padding:0}
+#bnav svg{width:24px;height:24px}
+#bnav [aria-current=page]{color:var(--green)}
+#navAdd span{display:grid;place-items:center;width:58px;height:58px;border-radius:29px;background:var(--coral);color:#fff;font-size:34px;font-weight:600;line-height:1;margin-top:-26px;box-shadow:0 6px 18px rgba(255,107,87,.45)}
+#fab{position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(20px + env(safe-area-inset-bottom));height:58px;padding:0 24px;border:0;border-radius:29px;background:var(--coral);color:#fff;font-weight:800;font-size:17px;box-shadow:0 8px 22px rgba(255,107,87,.4);z-index:4}
+.sheet{position:fixed;inset:0;background:rgba(20,35,28,.35);display:none;align-items:flex-end;justify-content:center;z-index:5}
+.sheet.on{display:flex}
+.panel{background:var(--surf);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom))}
+.panel h3{margin:0 0 12px;font-size:20px;font-weight:800}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:14px;padding:4px;margin-bottom:14px}
+.seg button{height:44px;border:0;border-radius:11px;background:none;font-weight:800;color:var(--mute)}
+#tOut[aria-pressed=true]{background:var(--coral);color:#fff}#tIn[aria-pressed=true]{background:var(--green);color:#fff}#tTr[aria-pressed=true]{background:var(--blue);color:#fff}
+#amt{width:100%;font-size:36px;font-weight:800;border:0;border-bottom:2px solid var(--line);background:none;padding:6px 0;margin-bottom:14px}
+.ic{display:inline-grid;place-items:center;border-radius:50%;background:var(--icbg);color:var(--c);box-shadow:0 3px 10px var(--shadow);flex:none}
+.ic .h{fill:var(--icbg)}.ic .hs{stroke:var(--icbg)}
+.ic svg{width:52%;height:52%}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px;margin-bottom:14px;background:var(--soft);border-radius:18px;padding:14px 6px}
+.chips button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mute);padding:2px}
+.chips button > span:last-child{overflow-wrap:anywhere;text-align:center;line-height:1.2}
+.chips button[aria-pressed=true] .ic{box-shadow:0 0 0 3px var(--c),0 3px 10px rgba(30,50,40,.13)}
+.chips button[aria-pressed=true] > span:last-child{color:var(--ink);font-weight:800}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;background:var(--soft);border-radius:16px;padding:10px}
+.icons button{border:0;background:none;padding:2px;display:grid;place-items:center}
+.icons button[aria-pressed=true] .ic{box-shadow:0 0 0 3px var(--green)}
+.row2{display:flex;align-items:center;gap:10px}
+.segs{display:flex;gap:6px;overflow-x:auto;background:var(--soft);border-radius:14px;padding:4px;scrollbar-width:none}
+.segs button{flex:none;height:42px;border:0;border-radius:11px;background:none;font-weight:800;color:var(--mute);padding:0 14px;font-size:14px}
+.pj{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:start;border:0;background:var(--soft);border-radius:20px;padding:14px;margin-bottom:12px}
+.pjb{display:grid;gap:4px}.pjb b{font-size:18px;font-weight:800}.pjb small{color:var(--mute);font-size:13px}.pjb small.late{color:var(--coral);font-weight:700}
+.pjb .tr{height:10px;border-radius:5px;background:var(--surf);overflow:hidden;display:block}.pjb .tr i{display:block;height:100%;border-radius:5px}
+.pj em{font-style:normal;font-size:26px;font-weight:800;color:var(--mute)}
+.pjhero{display:flex;align-items:center;gap:16px;border-radius:22px;padding:18px;margin-bottom:10px}.pjhero small{display:block;font-weight:700;color:var(--mute)}.pjhero b{font-size:34px;font-weight:800}
+.pay{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.pay small{display:block;color:var(--mute);font-size:13px}.pay .pa{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.pay .pb{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr auto;gap:6px}.pay .pb .btn{min-height:38px;font-size:14px;background:var(--soft)}.pay .pb .btn.p{background:var(--green)}
+.pay.paid{opacity:.6}.pay.paid .pa{text-decoration:line-through}.pay.late small{color:var(--coral);font-weight:700}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.lform{display:grid;gap:10px}
+.vtot{background:linear-gradient(135deg,#2f8cff,#7c5cff);color:#fff;border-radius:22px;padding:18px 20px;margin-bottom:12px;display:grid}
+.vtot small{font-size:14px;opacity:.9;font-weight:600}.vtot b{font-size:38px;font-weight:800;line-height:1.1}.vtot span{font-size:14px;opacity:.95}
+.agrp{background:var(--soft);border-radius:18px;padding:12px 14px;margin-bottom:12px}
+.ah{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:6px}
+.ah small{display:block;color:var(--mute);font-size:13px}.ah .av{text-align:end}.ah .av b{display:block;font-size:18px;font-weight:800}.ah .av small{font-size:12px}
+.lot{display:grid;grid-template-columns:minmax(0,1fr) auto 36px 36px;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.lot b{color:var(--ink);font-size:14px}.lot .lt{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.lot button{width:36px;height:36px;border:0;border-radius:10px;background:var(--surf);color:var(--mute);font-size:16px}
+.asset{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.asset small{display:block;color:var(--mute);font-size:13px}.asset .av{text-align:end}.asset .av b{display:block;font-size:18px;font-weight:800}
+.asset .ab{grid-column:2/-1;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px}.asset .ab .btn{min-height:38px;padding:0 8px;font-size:13px;background:var(--soft)}
+.rates{margin:14px 0;background:var(--soft);border-radius:16px;padding:12px 14px}.rates summary{font-weight:800;cursor:pointer;min-height:28px}
+.rates>div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rates .btn{background:var(--surf)}
+.repbox{background:var(--soft);border-radius:18px;padding:14px;margin-bottom:8px}
+.repb{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;border:0;border-radius:16px;background:#f1ecff;color:#3d2a7a;padding:10px 14px;font-size:15px;text-align:start}
+:root[data-theme=dark] .repb{background:#2a2240;color:#d6c9ff}
+.repb em{margin-left:auto;font-style:normal;font-size:24px;font-weight:800}
+.rep-hero{border-radius:20px;padding:16px 18px;margin-bottom:12px}.rep-hero small{font-weight:700;color:var(--mute)}.rep-hero b{display:block;font-size:36px;font-weight:800;line-height:1.1}
+.rep-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.rep-grid div{background:var(--soft);border-radius:14px;padding:10px 12px}.rep-grid small{display:block;font-size:12px;color:var(--mute)}.rep-grid b{font-size:18px;font-weight:800}
+.rep-grid .up{color:var(--coral)}.rep-grid .dn2{color:var(--green)}
+#repBody h4{margin:16px 0 4px}
+[data-gt][aria-pressed=true],.segs [aria-pressed=true],[data-th][aria-pressed=true],#cOut[aria-pressed=true],#cIn[aria-pressed=true]{background:var(--surf);color:var(--ink);box-shadow:0 1px 4px var(--shadow)}
+.ptot{background:linear-gradient(135deg,#f5a524,#ff6b57);color:#fff;border-radius:22px;padding:18px 20px;margin-bottom:12px;display:grid}
+.ptot small{font-size:14px;opacity:.9;font-weight:600}.ptot b{font-size:38px;font-weight:800;line-height:1.1}.ptot span{font-size:13px;opacity:.9}
+.psug{display:flex;align-items:center;gap:10px;width:100%;text-align:start;border:2px dashed var(--line);background:none;border-radius:18px;padding:10px 14px;margin-bottom:10px;font-size:14px}
+.psug em{margin-left:auto;font-style:normal;font-size:24px;font-weight:800;color:var(--green)}
+.pcard{background:var(--soft);border-radius:20px;padding:14px 16px;margin-bottom:12px}
+.pcard .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.pcard h3{margin:0;font-size:18px;font-weight:800}.pcard small{color:var(--mute);font-size:13px}
+.pcard .pv{text-align:end}.pcard .pv b{display:block;font-size:24px;font-weight:800;line-height:1.1}
+.pcard .acts2{display:grid;grid-template-columns:1.4fr 1.3fr 1fr auto;gap:6px;margin-top:12px}.pcard .acts2 .btn{padding:0 8px;font-size:14px}
+.pexp{margin-top:10px;font-size:13px;font-weight:700;color:var(--mute)}.pexp.warn{color:var(--sunink);background:var(--sunbg);padding:6px 10px;border-radius:10px}.pexp.over{color:var(--peachink)}
+.phist{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.phist>div:not(.acts2){display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:5px 0}
+.quick{display:flex;gap:8px;overflow-x:auto;margin:-2px 0 12px;padding:2px 2px 4px;scrollbar-width:none}
+.quick button{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surf);border-radius:22px;padding:4px 14px 4px 4px;min-height:44px;font-weight:700;font-size:14px}
+.quick button.add{padding:0 14px;color:var(--mute);border-style:dashed}
+.ins{display:grid;gap:8px}
+.ins div{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:16px;padding:12px 14px;font-size:15px}
+.ins b{font-weight:800}.ins .up{color:var(--coral)}.ins .dn2{color:var(--green)}
+.inst{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-weight:600}
+.srch{display:grid;gap:10px;margin-bottom:12px}
+.srch .two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sres{background:var(--soft);border-radius:14px;padding:10px 14px;font-weight:600;margin-bottom:6px}
+.debt{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.debt .b{display:flex;gap:6px;grid-column:2/-1}.debt .b button{min-height:38px;font-size:14px}
+.debt .s{font-size:13px;color:var(--mute)}.debt.late .s{color:var(--coral);font-weight:700}
+.dsum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.dsum div{background:var(--soft);border-radius:14px;padding:10px 12px}.dsum small{display:block;font-size:12px;color:var(--mute)}
+#lock{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px}
+#lock h1{margin:0;font-size:28px;font-weight:800}
+#pinIn{width:220px;height:60px;font-size:30px;letter-spacing:12px;text-align:center;border:2px solid var(--line);border-radius:18px;background:var(--soft)}
+.amtrow{position:relative}
+#micIn{position:absolute;right:0;top:6px;width:48px;height:48px;border:0;border-radius:24px;background:var(--soft);display:grid;place-items:center;color:var(--ink)}
+#micIn.on,#mic.on{background:var(--coral);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(255,107,87,.2)}}
+#micIn svg{width:22px;height:22px}
+#vtxt{font-size:14px;color:var(--mute);margin:-8px 0 10px;min-height:0}
+.ic.ini{overflow:hidden;line-height:1;box-shadow:0 3px 10px rgba(30,50,40,.13);background-image:linear-gradient(135deg,rgba(255,255,255,.16),rgba(0,0,0,.1))!important}.ic.ini svg{display:block;width:100%;height:100%;font-family:inherit}
+.cpick{position:relative;width:40px;height:40px}
+.cpick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.cpick button{pointer-events:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+.fld{height:46px;border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:0 12px;font-size:16px;width:100%}
+.l{display:block;font-size:13px;color:var(--mute);font-weight:600;margin:0 0 4px}
+.fr{margin-bottom:12px}
+.colors{display:flex;gap:8px;flex-wrap:wrap}
+.colors button{width:40px;height:40px;border-radius:20px;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.colors button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.acts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:6px}
+.acts button{height:52px;border-radius:16px;border:0;background:var(--soft);padding:0 18px;font-weight:800}
+.acts .go{background:var(--green);color:#fff}
+.err{color:#c2412f;font-size:14px;min-height:1.2em;margin:0 0 6px}
+.lim{display:grid;grid-template-columns:minmax(0,1fr) 9em;gap:10px;align-items:center;margin:6px 0}
+.lim label{font-weight:600}
+.note{font-size:13px;color:var(--mute);margin:6px 0 12px}
+.nbtn{width:100%;height:48px;border:0;border-radius:14px;background:var(--sunbg);color:var(--sunink);font-weight:800;margin:6px 0}
+.isum{background:var(--soft);border-radius:14px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.irow{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.irow input[type=checkbox]{width:22px;height:22px;accent-color:var(--green)}
+.irow .d{font-size:13px;color:var(--mute)}
+.irow .x{font-weight:600;overflow-wrap:anywhere;font-size:14px}
+.irow select{height:36px;border:1px solid var(--line);border-radius:10px;background:var(--surf);font-size:14px;margin-top:4px;max-width:100%}
+.irow .tg{border:0;background:none;font-weight:800;font-variant-numeric:tabular-nums;min-height:40px;text-align:end}
+.irow.dup{opacity:.5}
+#toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 14px;display:none;gap:12px;align-items:center;z-index:6;font-size:15px;white-space:nowrap}
+#toast.on{display:flex}#toast button{border:0;background:none;color:#9fe3c6;font-weight:800;min-height:44px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{const t=localStorage.getItem('theme')||'light';document.documentElement.dataset.theme=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;if(localStorage.getItem('pin'))document.documentElement.classList.add('locked')}catch(e){}</script>
+<style>.locked #app,.locked #fab,.locked #mic,.locked #bnav{visibility:hidden}</style>
 </head>
 <body>
 <div class="wrap">
@@ -80,66 +260,245 @@ form{background:var(--bg);width:100%;max-width:560px;border-radius:20px 20px 0 0
 
   <div id="setup" class="center" hidden>
     <h1>Kurulum bekleniyor</h1>
-    <p>config.js dosyasına Firebase bilgilerin henüz girilmemiş. KURULUM rehberindeki 3. adımı tamamla.</p>
+    <p>config.js dosyasına Firebase bilgilerin henüz girilmemiş.</p>
   </div>
 
   <div id="login" class="center" hidden>
     <h1>Bütçem</h1>
     <p>Gelirini ve giderini tüm cihazlarında takip et. Verilerin yalnızca senin Google hesabına bağlı.</p>
     <button id="signin" class="big">Google ile giriş yap</button>
-    <p id="lerr"></p>
+    <div class="or"><span>veya e-posta ile</span></div>
+    <form id="lform" class="lform"><input id="lmail" class="fld" type="email" autocomplete="email" placeholder="E-posta" aria-label="E-posta"><input id="lpass" class="fld" type="password" autocomplete="current-password" placeholder="Şifre" aria-label="Şifre">
+      <div class="row" style="margin:0"><button class="btn p" type="submit">Giriş yap</button><button class="btn" type="button" id="lcreate" style="background:var(--soft)">Hesap oluştur</button></div>
+      <button class="link" type="button" id="lforgot" style="justify-self:start">Şifremi unuttum</button></form>
+    <p id="lerr" class="err"></p>
+    <div id="iosHint" class="inv" hidden><b>iPhone'a yükle:</b> Safari'de alttaki <b>Paylaş</b> düğmesine (kare ve yukarı ok) dokun → <b>Ana Ekrana Ekle</b> → <b>Ekle</b>. Bildirimler yalnızca ana ekrana eklenmiş uygulamada çalışır.</div>
   </div>
 
   <div id="app" hidden>
     <header>
-      <h1>Bütçem</h1>
-      <div class="mnav">
-        <button id="prev" aria-label="Önceki ay">‹</button>
-        <span id="mname">—</span>
-        <button id="next" aria-label="Sonraki ay">›</button>
+      <h1 id="htitle">Bütçem</h1>
+      <div class="tools" id="tools">
+        <button class="ib" id="impBtn" aria-label="Ekstre yükle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L7 8m5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Ekstre</button>
+        <button class="ib" id="srchBtn" aria-label="Ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       </div>
+      <button class="ib" id="backBtn" hidden>‹ Geri</button>
     </header>
-    <div class="bar"><span id="status"></span><button id="signout">Çıkış</button></div>
+    <div class="bar"><span id="status"></span><button class="link" id="signout">Çıkış</button></div>
 
-    <section class="hero" aria-label="Bu ayın özeti">
-      <small>Kalan</small>
-      <div id="kalan">₺0</div>
-      <div class="two">
-        <div class="inc"><small>Gelir</small><b id="gelir">₺0</b></div>
-        <div class="exp"><small>Gider</small><b id="gider">₺0</b></div>
+    <div id="main">
+      <div class="tabs" role="tablist" hidden>
+        <button role="tab" id="tabM" aria-selected="true">Bu ay</button>
+        <button role="tab" id="tabY" aria-selected="false">Özet</button>
+        <button role="tab" id="tabG" aria-selected="false">Hedefler</button>
       </div>
-      <div class="meter"><div id="mbar"></div></div>
-      <div id="mtxt"></div>
-    </section>
 
-    <h2>Nereye gitti?</h2>
-    <div id="cats"></div>
+      <div id="invites"></div>
+      <div id="vMonth">
+        <div class="wallets" id="wallets"></div>
+        <div class="quick" id="quick"></div>
+        <div class="mnav">
+          <button id="prev" aria-label="Önceki ay">‹</button>
+          <span id="mname">—</span>
+          <button id="next" aria-label="Sonraki ay">›</button>
+        </div>
+        <section class="hero" aria-label="Ayın özeti">
+          <small>Kalan</small>
+          <div id="kalan">₺0</div>
+          <div class="two">
+            <div class="inc"><small>Gelir</small><b id="gelir">₺0</b></div>
+            <div class="exp"><small>Gider</small><b id="gider">₺0</b></div>
+          </div>
+          <div class="meter"><div id="mbar"></div></div>
+          <div id="mtxt"></div>
+          <div id="daily" hidden></div>
+        </section>
+        <div id="alerts"></div>
+        <div id="insBox"><h2>İçgörüler</h2><div class="ins" id="ins"></div></div>
+        <h2>Harcama dağılımı</h2>
+        <div id="cats"></div>
+        <h2>Günlük harcama</h2>
+        <div id="days"></div>
+        <h2>İşlemler</h2>
+        <ul id="list"></ul>
+      </div>
 
-    <h2>İşlemler</h2>
-    <ul id="list"></ul>
+      <div id="vYear" hidden>
+        <div id="repBox" class="repbox"><h2 style="margin:0 0 8px">Ay sonu raporu</h2><div class="row" style="margin:0"><select id="repPick" class="fld" aria-label="Ay"></select><button class="btn p" id="repGo" type="button">Raporu göster</button></div></div>
+        <h2 style="margin-top:6px">Son 12 ay</h2>
+        <div id="chart12"></div>
+        <div id="instBox"><h2>Gelecek taksitler</h2><div id="instList"></div></div>
+        <div id="years"></div>
+      </div>
+
+      <div id="vGoal" hidden>
+        <div class="segs" style="margin-bottom:14px"><button type="button" data-gt="j">Projeler</button><button type="button" data-gt="h">Hedefler</button><button type="button" data-gt="v">Döviz/Altın</button><button type="button" data-gt="p">Puanlar</button><button type="button" data-gt="b">Borçlar</button></div>
+        <div id="gPj"><div id="projects"></div><button class="btn p wide" id="newProj">+ Yeni proje (düğün, bebek, ev…)</button></div>
+        <div id="gHed" hidden><div id="goals"></div><button class="btn p wide" id="newGoal">+ Yeni birikim hedefi</button></div>
+        <div id="gBor" hidden><div id="debts"></div><button class="btn wide" id="newDebt" style="background:var(--soft)">+ Borç / alacak ekle</button></div>
+        <div id="gPu" hidden><div id="points"></div><button class="btn p wide" id="newPts">+ Puan takibi ekle</button></div>
+        <div id="gVa" hidden><div id="assets"></div><button class="btn p wide" id="newAsset">+ Altın / döviz alışı ekle</button></div>
+      </div>
+    </div>
+
+    <div id="vProj" hidden></div>
+
+    <div id="vSearch" hidden>
+      <div class="srch">
+        <input id="q" class="fld" type="search" placeholder="Ara: not, kategori, cüzdan… (örn. Migros)" aria-label="Ara">
+        <div class="two2"><select id="fType" class="fld" aria-label="Tür"><option value="">Tüm türler</option><option value="out">Gider</option><option value="in">Gelir</option><option value="tr">Transfer</option></select><select id="fCat" class="fld" aria-label="Kategori"></select></div>
+        <div class="two2"><select id="fWal" class="fld" aria-label="Cüzdan"></select><span></span></div>
+        <div class="two2"><input id="fMin" class="fld" inputmode="decimal" placeholder="En az ₺" aria-label="En az tutar"><input id="fMax" class="fld" inputmode="decimal" placeholder="En çok ₺" aria-label="En çok tutar"></div>
+        <div class="two2"><div><span class="l">Başlangıç</span><input id="fFrom" class="fld" type="date"></div><div><span class="l">Bitiş</span><input id="fTo" class="fld" type="date"></div></div>
+      </div>
+      <div class="sres" id="sres"></div>
+      <ul id="srch"></ul>
+    </div>
+
+    <div id="vSet" hidden>
+      <section class="sec">
+        <h2>Uygulamayı yükle</h2>
+        <p class="note" id="instTip" style="margin-bottom:0"></p>
+      </section>
+      <section class="sec">
+        <h2>iPhone ve diğer cihazlarda giriş</h2>
+        <p class="note" id="pwState"></p>
+        <button class="btn wide" id="pwBtn">Şifre belirle</button>
+      </section>
+      <section class="sec">
+        <h2>Görünüm</h2>
+        <div class="seg" style="margin:8px 0 0"><button type="button" data-th="light">Açık</button><button type="button" data-th="dark">Koyu</button><button type="button" data-th="auto">Sistem</button></div>
+      </section>
+      <section class="sec">
+        <h2>Uygulama kilidi</h2>
+        <p class="note" id="pinNote">Bu cihazda açılışta PIN sorulur. PIN yalnızca bu cihazda saklanır.</p>
+        <button class="btn wide" id="pinBtn">PIN belirle</button>
+      </section>
+      <section class="sec">
+        <h2>Hızlı ekleme</h2>
+        <p class="note">Ana ekranda tek dokunuşla eklenen kısayollar.</p>
+        <div id="qList"></div>
+        <button class="btn wide" id="addQuick">+ Kısayol ekle</button>
+      </section>
+      <section class="sec">
+        <h2>Harcama limitleri</h2>
+        <p class="note">Tüm cüzdanlardaki harcamalar için geçerli. Boş bırakırsan limit olmaz.</p>
+        <form id="limForm">
+          <div class="lim"><label for="limTotal">Aylık toplam</label><input id="limTotal" class="fld" inputmode="decimal" placeholder="—"></div>
+          <div id="limCats"></div>
+          <button class="btn p wide" type="submit">Limitleri kaydet</button>
+        </form>
+      </section>
+      <section class="sec">
+        <h2>Bildirimler</h2>
+        <p class="note">Limitin %80'ine gelince ve aşınca haber verir. Bildirim, uygulama açıldığında ya da harcama girildiğinde gönderilir.</p>
+        <button type="button" class="nbtn" id="notifBtn">Bildirimlere izin ver</button>
+      </section>
+      <section class="sec">
+        <h2>Cüzdanlar</h2>
+        <p class="note">Nakit, banka hesabı ve kredi kartlarını ayrı takip et.</p>
+        <div id="wList"></div>
+        <button class="btn wide" id="addWallet">+ Cüzdan ekle</button>
+      </section>
+      <section class="sec">
+        <h2>Paylaşımlı cüzdanlar</h2>
+        <p class="note">Eşin, ev arkadaşın ya da ailenle ortak cüzdan. Davet ettiğin kişi yalnızca bu cüzdanı görür; kişisel cüzdanların ona kapalıdır.</p>
+        <div id="sList"></div>
+        <button class="btn wide" id="addShared">+ Paylaşımlı cüzdan oluştur</button>
+      </section>
+      <section class="sec">
+        <h2>Tekrarlayan işlemler</h2>
+        <p class="note">Kira, maaş, abonelik gibi kalemler her ay seçtiğin gün kendiliğinden eklenir.</p>
+        <div id="rList"></div>
+        <button class="btn wide" id="addRec">+ Tekrarlayan işlem ekle</button>
+      </section>
+      <section class="sec">
+        <h2>Kategoriler</h2>
+        <div class="seg" style="grid-template-columns:1fr 1fr;margin-top:8px"><button type="button" id="cOut" aria-pressed="true">Gider</button><button type="button" id="cIn" aria-pressed="false">Gelir</button></div>
+        <div id="cList"></div>
+        <button class="btn wide" id="addCat">+ Kategori ekle</button>
+      </section>
+      <section class="sec">
+        <h2>Yedekleme</h2>
+        <p class="note">Tüm verilerini Excel dosyası olarak indir. Aynı dosyayı "Yedekten geri yükle" ile istediğin hesaba geri yükleyebilirsin.</p>
+        <button class="btn p wide" id="exportBtn">Excel yedeğini indir</button>
+        <button class="btn wide" id="bkBtn" style="margin-top:8px">Yedekten geri yükle</button>
+        <input type="file" id="bkFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+      </section>
+    </div>
   </div>
 </div>
 
-<button id="fab" hidden>+ Harcama ekle</button>
+<button id="mic" hidden aria-label="Sesle işlem ekle"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<button id="fab" hidden>+ İşlem ekle</button>
+<nav id="bnav" hidden aria-label="Menü">
+  <button data-n="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Ana sayfa</button>
+  <button data-n="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Özet</button>
+  <button id="navAdd" aria-label="İşlem ekle"><span>+</span></button>
+  <button data-n="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Hedefler</button>
+  <button data-n="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Ayarlar</button>
+</nav>
+<div id="lock" hidden><h1>Bütçem</h1><p style="margin:0;color:var(--mute)">PIN'ini gir</p><input id="pinIn" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="PIN"><p id="pinErr" class="err"></p><button class="link" id="pinForgot">PIN'imi unuttum (çıkış yapar)</button></div>
 
-<div id="sheet" role="dialog" aria-modal="true" aria-label="Yeni işlem">
-<form id="f">
+<input type="file" id="file" multiple accept=".xls,.xlsx,.csv,.pdf,application/pdf,image/*,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden>
+
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="İşlem">
+<form id="f" class="panel">
   <div class="seg">
     <button type="button" id="tOut" aria-pressed="true">Gider</button>
     <button type="button" id="tIn" aria-pressed="false">Gelir</button>
+    <button type="button" id="tTr" aria-pressed="false">Transfer</button>
   </div>
-  <input id="amt" inputmode="decimal" placeholder="₺0" autocomplete="off" aria-label="Tutar">
+  <div class="amtrow"><input id="amt" inputmode="decimal" placeholder="₺0" autocomplete="off" aria-label="Tutar"><button type="button" id="micIn" aria-label="Sesle söyle" hidden><svg viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <p id="vtxt"></p>
   <div class="chips" id="chips"></div>
   <div class="row">
-    <input id="note" placeholder="Not (isteğe bağlı)" maxlength="80" aria-label="Not">
-    <input id="date" type="date" aria-label="Tarih">
+    <div><label class="l" for="wSel" id="wLbl">Cüzdan</label><select id="wSel" class="fld"></select></div>
+    <div id="toBox"><label class="l" for="toSel">Hedef cüzdan</label><select id="toSel" class="fld"></select></div>
+    <div id="dateBox"><label class="l" for="date">Tarih</label><input id="date" class="fld" type="date"></div>
   </div>
-  <p id="err"></p>
+  <div class="fr"><input id="note" class="fld" placeholder="Not (isteğe bağlı)" maxlength="80" aria-label="Not"></div>
+  <div class="fr" id="projBox" hidden><label class="l" for="projSel">Proje</label><select id="projSel" class="fld"></select></div>
+  <div class="fr" id="instBoxF"><label class="l" for="instN">Taksit</label><select id="instN" class="fld"><option value="1">Tek çekim</option><option value="2">2 taksit</option><option value="3">3 taksit</option><option value="4">4 taksit</option><option value="5">5 taksit</option><option value="6">6 taksit</option><option value="9">9 taksit</option><option value="10">10 taksit</option><option value="12">12 taksit</option><option value="18">18 taksit</option><option value="24">24 taksit</option><option value="36">36 taksit</option></select></div>
+  <button type="button" class="btn wide" id="instDel" hidden style="background:var(--peach);color:var(--peachink);margin-bottom:10px">Bu taksitlerin tamamını sil</button>
+  <p id="err" class="err"></p>
   <div class="acts">
-    <button type="button" id="cancel">Vazgeç</button>
+    <button type="button" data-close>Vazgeç</button>
+    <button type="submit" class="go" id="fSave">Kaydet</button>
+  </div>
+</form>
+</div>
+
+<div id="impSheet" class="sheet" role="dialog" aria-modal="true" aria-label="Ekstre yükle">
+<div class="panel">
+  <h3>Ekstreden ekle</h3><p class="note" style="margin-top:-6px">Excel, CSV, PDF ya da ekran görüntüsü (birden fazla seçebilirsin). Dosyan telefonundan dışarı gönderilmez.</p>
+  <div class="fr"><label class="l" for="iWallet">Hangi cüzdana eklensin?</label><select id="iWallet" class="fld"></select></div>
+  <div class="isum" id="isum"></div>
+  <ul id="ilist"></ul>
+  <p id="ierr" class="err"></p>
+  <div class="acts">
+    <button type="button" data-close>Vazgeç</button>
+    <button type="button" class="go" id="iSave">Seçilenleri ekle</button>
+  </div>
+</div>
+</div>
+
+<div id="gen" class="sheet" role="dialog" aria-modal="true" aria-labelledby="genT">
+<form id="genF" class="panel">
+  <h3 id="genT"></h3>
+  <div id="genB"></div>
+  <p id="genE" class="err"></p>
+  <div class="acts">
+    <button type="button" data-close>Vazgeç</button>
     <button type="submit" class="go">Kaydet</button>
   </div>
 </form>
+</div>
+
+<div id="repSheet" class="sheet" role="dialog" aria-modal="true" aria-label="Ay sonu raporu">
+<div class="panel"><div id="repBody"></div>
+  <div class="acts"><button type="button" data-close>Kapat</button><button type="button" class="go" id="repShare">Paylaş</button></div>
+</div>
 </div>
 
 <div id="toast" role="status"><span id="tmsg"></span><button id="undo">Geri al</button></div>
