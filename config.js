@@ -1,14 +1,17 @@
-// ============================================================
-//  BURAYI DOLDUR: Firebase konsolunda "Web uygulaması ekle"
-//  dedikten sonra sana gösterilen firebaseConfig değerlerini
-//  aşağıya yapıştır. (Bu değerler gizli değildir; verilerin
-//  Firestore kurallarıyla korunur.)
-// ============================================================
-window.FIREBASE_CONFIG = {
-  apiKey: "BURAYA_YAPISTIR",
-  authDomain: "BURAYA_YAPISTIR",
-  projectId: "BURAYA_YAPISTIR",
-  storageBucket: "BURAYA_YAPISTIR",
-  messagingSenderId: "BURAYA_YAPISTIR",
-  appId: "BURAYA_YAPISTIR"
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyCMflIxe-ccgl2bn8tZpQcsrrMUIjgHU-I",
+  authDomain: "butcem1910.firebaseapp.com",
+  projectId: "butcem1910",
+  storageBucket: "butcem1910.firebasestorage.app",
+  messagingSenderId: "335727381254",
+  appId: "1:335727381254:web:d84260cd4ea40442d72c87"
 };
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
