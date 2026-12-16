@@ -1,9 +1,10 @@
 // Uygulama dosyalarını telefonda saklar, böylece internet yokken de açılır.
-const CACHE = 'butcem-v15';
+const CACHE = 'butcem-v16';
 const FILES = ['./', 'index.html', 'config.js', 'app.bundle.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'fonts/plus-jakarta-sans-latin-wght-normal.woff2', 'fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // Bir dosya eksik olsa bile güncelleme takılmasın: her dosyayı ayrı ayrı sakla.
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => null)))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
